@@ -188,7 +188,8 @@ body {
     background: radial-gradient(var(--color-muted) 1px, transparent 1.5px) center / 1em 1em repeat-x;
   }
 
-  .prose img {
+  .prose img,
+  .prose video {
     width: 100%;
     height: auto;
   }
