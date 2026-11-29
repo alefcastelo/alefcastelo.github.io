@@ -213,6 +213,36 @@ body {
     line-height: 1.6;
   }
 
+  /* Syntax tokens stay in the neutral ramp: amber is reserved for the caret and focus. */
+  .prose pre .hljs-keyword,
+  .prose pre .hljs-built_in,
+  .prose pre .hljs-literal,
+  .prose pre .hljs-type,
+  .prose pre .hljs-title,
+  .prose pre .hljs-attr,
+  .prose pre .hljs-symbol {
+    font-weight: 700;
+    color: var(--color-ivory);
+  }
+
+  .prose pre .hljs-string,
+  .prose pre .hljs-number,
+  .prose pre .hljs-variable,
+  .prose pre .hljs-template-variable {
+    color: var(--color-text);
+  }
+
+  .prose pre .hljs-comment,
+  .prose pre .hljs-meta,
+  .prose pre .hljs-punctuation,
+  .prose pre .hljs-operator {
+    color: var(--color-muted);
+  }
+
+  .prose pre .hljs-comment {
+    font-style: italic;
+  }
+
   .prose table {
     width: 100%;
     border-collapse: collapse;

@@ -3,11 +3,13 @@ import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import { githubContributions } from './src/github/contributions-plugin'
+import { scheduledPosts } from './src/scheduled-posts-plugin'
 
 export default defineConfig({
   plugins: [
     tailwindcss(),
     githubContributions(),
+    scheduledPosts(),
     tanstackStart({
       prerender: { enabled: true, crawlLinks: true },
       pages: [{ path: '/404', prerender: { outputPath: '/404.html' } }],
