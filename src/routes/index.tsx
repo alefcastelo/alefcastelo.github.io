@@ -2,9 +2,11 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { AUTHOR_BIO } from '#/author'
 import { ContributionGraph } from '#/github/ContributionGraph'
 import { listPosts } from '#/posts'
+import { pageHead } from '#/site'
 
 export const Route = createFileRoute('/')({
   loader: () => listPosts(),
+  head: () => pageHead('/', 'Alef Castelo', AUTHOR_BIO),
   component: Home,
 })
 
@@ -23,7 +25,7 @@ function Home() {
         {posts.map((post, index) => (
           <li key={post.slug}>
             <Link
-              to="/posts/$slug"
+              to="/posts/$slug/"
               params={{ slug: post.slug }}
               className="group grid grid-cols-[1.25rem_1fr] gap-x-3 sm:grid-cols-[1.75rem_1fr] sm:gap-x-4"
             >

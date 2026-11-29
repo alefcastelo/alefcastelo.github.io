@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { AUTHOR_BIO } from '#/author'
 import { findPost } from '#/posts'
+import { pageHead } from '#/site'
 
 export const Route = createFileRoute('/posts/$slug')({
   loader: ({ params }) => {
@@ -8,14 +9,12 @@ export const Route = createFileRoute('/posts/$slug')({
     if (post === null) throw notFound()
     return post
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} — Alef Castelo` },
-          { name: 'description', content: loaderData.description },
-        ]
-      : [],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? pageHead(`/posts/${loaderData.slug}`, `${loaderData.title} — Alef Castelo`, loaderData.description, {
+          publishedTime: loaderData.date,
+        })
+      : {},
   component: PostPage,
 })
 
