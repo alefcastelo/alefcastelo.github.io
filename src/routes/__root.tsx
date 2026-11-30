@@ -14,6 +14,7 @@ export const Route = createRootRoute({
       // uses them and the masthead doesn't reflow when the fallback swaps out.
       ...PRELOADED_FONTS.map((href) => ({ rel: 'preload', href, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' as const })),
       { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' },
     ],
   }),
   notFoundComponent: NotFound,
