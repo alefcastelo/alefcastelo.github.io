@@ -11,9 +11,13 @@ export const Route = createFileRoute('/posts/$slug')({
   },
   head: ({ loaderData }) =>
     loaderData
-      ? pageHead(`/posts/${loaderData.slug}`, `${loaderData.title} — Alef Castelo`, loaderData.description, {
-          publishedTime: loaderData.date,
-        })
+      ? pageHead(
+          `/posts/${loaderData.slug}`,
+          `${loaderData.title} — Alef Castelo`,
+          loaderData.description,
+          { publishedTime: loaderData.date },
+          loaderData.image,
+        )
       : {},
   component: PostPage,
 })

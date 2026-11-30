@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://alefcastelo.com'
 
-const OG_IMAGE_URL = `${SITE_URL}/me.jpg`
+const DEFAULT_OG_IMAGE = '/me.jpg'
 
 type PageHeadMeta = { title: string } | { name: string; content: string } | { property: string; content: string }
 
@@ -15,6 +15,7 @@ export function pageHead(
   title: string,
   description: string,
   article?: { publishedTime: string },
+  image: string = DEFAULT_OG_IMAGE,
 ): { meta: Array<PageHeadMeta>; links: Array<PageHeadLink> } {
   const url = canonicalUrl(path)
   return {
@@ -24,9 +25,9 @@ export function pageHead(
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:url', content: url },
-      { property: 'og:image', content: OG_IMAGE_URL },
+      { property: 'og:image', content: `${SITE_URL}${image}` },
       ...articleMeta(article),
-      { name: 'twitter:card', content: 'summary' },
+      { name: 'twitter:card', content: image === DEFAULT_OG_IMAGE ? 'summary' : 'summary_large_image' },
     ],
     links: [{ rel: 'canonical', href: url }],
   }
