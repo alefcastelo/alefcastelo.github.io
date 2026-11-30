@@ -17,6 +17,7 @@ export type PostSummary = {
   title: string
   description: string
   date: string
+  image?: string
 }
 
 export type Post = PostSummary & { html: string }
@@ -56,7 +57,7 @@ export function findPost(slug: string): Post | null {
 function postFromMarkdown(path: string, raw: string): Post {
   const slug = FILE_NAME.exec(path)?.[1]
   const { meta, body } = parseFrontmatter(raw)
-  const { title, description, date } = meta
+  const { title, description, date, image } = meta
   if (!slug || !title || !description || !date) {
     throw new Error(`${path}: frontmatter needs title, description and date`)
   }
@@ -65,6 +66,7 @@ function postFromMarkdown(path: string, raw: string): Post {
     title,
     description,
     date,
+    image,
     html: markdown.parse(body, { async: false }),
   }
 }
