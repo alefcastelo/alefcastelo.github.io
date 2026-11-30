@@ -32,6 +32,7 @@ function PostPage() {
       <time dateTime={post.date} className="mt-5 block font-pixel text-xl leading-none text-muted">
         {post.date}
       </time>
+      {post.image && <img src={post.image} alt="" width={1200} height={627} className="mt-12 h-auto w-full" />}
       <div className="prose mt-12" dangerouslySetInnerHTML={{ __html: post.html }} />
       <aside aria-label="About the author" className="mt-16 flex items-start gap-5">
         <img src="/me.jpg" alt="" width={64} height={64} className="size-16 shrink-0 object-cover" />
