@@ -9,7 +9,12 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: 'Alef Castelo' },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      // Fetched with the stylesheet instead of after it, so the first paint already
+      // uses them and the masthead doesn't reflow when the fallback swaps out.
+      ...PRELOADED_FONTS.map((href) => ({ rel: 'preload', href, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' as const })),
+      { rel: 'stylesheet', href: appCss },
+    ],
   }),
   notFoundComponent: NotFound,
   shellComponent: RootShell,
@@ -59,6 +64,8 @@ function RootShell({ children }: { children: ReactNode }) {
     </html>
   )
 }
+
+const PRELOADED_FONTS = ['/fonts/vt323-400-latin.woff2', '/fonts/hanken-grotesk-latin.woff2']
 
 const LINKS = [
   { label: 'GitHub', href: 'https://github.com/alefcastelo' },
