@@ -5,7 +5,7 @@ date: 2026-11-29
 image: /posts/review-bottleneck.jpg
 ---
 
-I have a hypothesis: BDD can speed up code review.
+I have a hypothesis: AI became the new high-level language, and code became the low-level one. If that holds, BDD can speed up code review.
 
 ## Review is now the bottleneck
 
@@ -23,7 +23,7 @@ To answer it, I need to share my view that AI created a new level of abstraction
 
 The problem is that we write code in a much higher-level language and review it in a very low-level one. That still works only because we still know the "low level" of the AI age.
 
-Understanding the product and communicating it became the new high-level language. This is so true that non-technical people are now creating tech products without knowing how to code.
+AI became the new high-level language, and code the low-level one: understanding the product and communicating it is now how we write software. This is so true that non-technical people are now creating tech products without knowing how to code.
 
 ## Where BDD fits
 
