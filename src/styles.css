@@ -213,23 +213,36 @@ body {
     line-height: 1.6;
   }
 
-  /* Syntax tokens stay in the neutral ramp: amber is reserved for the caret and focus. */
-  .prose pre .hljs-keyword,
-  .prose pre .hljs-built_in,
-  .prose pre .hljs-literal,
-  .prose pre .hljs-type,
-  .prose pre .hljs-title,
-  .prose pre .hljs-attr,
-  .prose pre .hljs-symbol {
-    font-weight: 700;
-    color: var(--color-ivory);
+  /* Code blocks are the one place color is allowed (see DESIGN.md, The Code Color Exception).
+     The hues are muted and steer clear of amber, which stays the only signal. */
+  .prose pre code[class*='language-'] {
+    color: var(--color-text);
   }
 
-  .prose pre .hljs-string,
+  .prose pre .hljs-keyword,
+  .prose pre .hljs-built_in,
+  .prose pre .hljs-symbol {
+    color: #d3869b;
+  }
+
+  .prose pre .hljs-string {
+    color: #a9b665;
+  }
+
   .prose pre .hljs-number,
+  .prose pre .hljs-literal {
+    color: #89b482;
+  }
+
+  .prose pre .hljs-attr,
+  .prose pre .hljs-type,
   .prose pre .hljs-variable,
   .prose pre .hljs-template-variable {
-    color: var(--color-text);
+    color: #7daea3;
+  }
+
+  .prose pre .hljs-title {
+    color: #ea6962;
   }
 
   .prose pre .hljs-comment,
