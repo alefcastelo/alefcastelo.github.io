@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { HeadContent, Link, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
+import { AnalyticsConsent } from '#/analytics'
 import appCss from '#/styles.css?url'
 
 export const Route = createRootRoute({
@@ -60,6 +61,7 @@ function RootShell({ children }: { children: ReactNode }) {
           </header>
           <div className="mt-14 sm:mt-24">{children}</div>
         </div>
+        <AnalyticsConsent />
         <Scripts />
       </body>
     </html>
