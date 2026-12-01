@@ -137,6 +137,8 @@ The palette is a black void, five dust neutrals that climb from near-black to iv
 
 **The One Signal Rule.** Amber marks something live: the caret, focus, the pointed-at item or the reader's own state. If it isn't live, it isn't amber.
 
+**The Code Color Exception.** Syntax highlighting inside code blocks is the only place other hues appear: muted rose, olive, sage and teal on the well, never amber. Everywhere else stays on the neutral ramp.
+
 **The Ash Is Not Ink Rule.** Ash never carries text that has to be read. Only aria-hidden ornaments and scrollbar chrome use it.
 
 ## Typography
