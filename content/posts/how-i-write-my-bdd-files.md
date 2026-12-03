@@ -2,6 +2,7 @@
 title: How I write my BDD files
 description: No product language and no mocks in code. My feature files are clients of my service, running against real infrastructure.
 date: 2026-12-03
+image: /posts/bdd-as-a-client.jpg
 ---
 
 In my last post, I said BDD can make code review 6x faster. A lot of people asked me how I write my feature files, so here it is.
@@ -26,7 +27,7 @@ So my tests are clients of my service. If the service is REST, I create a REST c
 
 ## A box around the service
 
-To avoid flaky tests, I like to put a box around my project, so it doesn't talk to any external service during the test. So I mock all the infrastructure I can: the database, Kafka, external APIs. But I do it with Testcontainers, so my mocks are real infrastructure. Nothing is mocked in code. When the test saves something, it is really persisted in the database. When it publishes a message, it is really published.
+To avoid flaky tests, I like to put a box around my project, so it doesn't talk to any external service during the test. So I mock all the infrastructure I can: the database, Kafka, external APIs. But I do it with Testcontainers, so my mocks are real infrastructure. I also refresh the containers per feature, or even per scenario, so no test inherits state from another. Nothing is mocked in code. When the test saves something, it is really persisted in the database. When it publishes a message, it is really published.
 
 ## Mocking HTTP calls
 
@@ -36,72 +37,74 @@ In Go, I don't use an external mock server. I use `httptest`, which records ever
 
 ## What a feature file looks like
 
-Here is a simple example of a contacts API:
+Here is a simple example of a pet store API:
 
 ```gherkin
-Feature: Contacts
-  POST /contacts stores a contact for the signed-in account.
-  A phone number another contact of hers already has answers 409.
+Feature: Pets
+  POST /pets adds a pet to the store.
+  A microchip already registered to another pet answers 409.
 
-  Scenario: Saving a contact
+  Scenario: Adding a pet
     Given I am signed in as a new account
-    When I send "POST" to "/contacts" with:
+    When I send "POST" to "/pets" with:
       """
       {
-        "name": "Maria Silva",
-        "phone": "+5511999990000",
-        "email": "maria@example.com"
+        "name": "Rex",
+        "species": "dog",
+        "microchip": "985141000123456"
       }
       """
     Then the response is 201 with:
       """
       {
-        "contact": {
-          "name": "Maria Silva",
-          "phone": "+5511999990000",
-          "email": "maria@example.com",
+        "pet": {
+          "name": "Rex",
+          "species": "dog",
+          "microchip": "985141000123456",
+          "status": "available",
           "createdAt": "@datetime@"
         }
       }
       """
     When I run the query:
       """
-      select name, phone, email from contacts
+      select name, species, microchip, status from pets
       """
     Then the query returns:
       """
       {
         "rows": [
           {
-            "name": "Maria Silva",
-            "phone": "+5511999990000",
-            "email": "maria@example.com"
+            "name": "Rex",
+            "species": "dog",
+            "microchip": "985141000123456",
+            "status": "available"
           }
         ]
       }
       """
 
-  Scenario: The same phone again answers 409 and changes nothing
+  Scenario: The same microchip again answers 409 and changes nothing
     Given I am signed in as a new account
-    And I send "POST" to "/contacts" with:
+    And I send "POST" to "/pets" with:
       """
-      { "name": "Maria Silva", "phone": "+5511999990000", "email": null }
+      { "name": "Rex", "species": "dog", "microchip": "985141000123456" }
       """
-    When I send "POST" to "/contacts" with:
+    When I send "POST" to "/pets" with:
       """
-      { "name": "Maria S.", "phone": "+5511999990000", "email": null }
+      { "name": "Max", "species": "dog", "microchip": "985141000123456" }
       """
     Then the response is 409 with:
       """
-      { "message": "a contact with this phone already exists" }
+      { "message": "a pet with this microchip already exists" }
       """
     When I run the query:
       """
-      select count(*) as contacts from contacts
+      select count(*) as pets from pets
       """
     Then the query returns:
       """
-      { "rows": [ { "contacts": 1 } ] }
+      { "rows": [ { "pets": 1 } ] }
       """
 ```
 
