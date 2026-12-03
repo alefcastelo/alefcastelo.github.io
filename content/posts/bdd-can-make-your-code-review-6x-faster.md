@@ -29,7 +29,7 @@ AI became the new high-level language, and code the low-level one: understanding
 
 This is where BDD shines, in my view. If you don't know what BDD is, here is my translation: a failed attempt to create a common language between product and engineering.
 
-Every successful BDD case I know leaned toward engineering language in its feature files. The literature pushed us toward heavy collaboration with stakeholders, and that is why I believe BDD "failed". It failed as a shared language with product people, but it works very well as an executable specification of behavior, and that is exactly what review needs now. (How I use it may become another post.)
+Every successful BDD case I know leaned toward engineering language in its feature files. The literature pushed us toward heavy collaboration with stakeholders, and that is why I believe BDD "failed". It failed as a shared language with product people, but it works very well as an executable specification of behavior, and that is exactly what review needs now. (I explain how I use it in [How I write my BDD files](/posts/how-i-write-my-bdd-files/).)
 
 BDD feature files let us review at the same level we write: behavior, not implementation.
 
